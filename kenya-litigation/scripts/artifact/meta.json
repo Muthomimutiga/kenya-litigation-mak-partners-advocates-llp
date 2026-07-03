@@ -1,0 +1,12 @@
+{
+  "name": "The Litigation Brief",
+  "description": "The Litigation Brief on the Live Artifact Kit. Composed morning Leader from the Daily Briefs table over the live docket, schedule, and correspondence, with complete, snooze, and mark-handled write-back.",
+  "tools": [
+    "mcp____AT_SERVER_UUID____list_records_for_table",
+    "mcp____AT_SERVER_UUID____update_records_for_table",
+    "mcp____GCAL_SERVER_UUID____list_events",
+    "mcp____GMAIL_SERVER_UUID____search_threads",
+    "mcp____GMAIL_SERVER_UUID____unlabel_thread"
+  ],
+  "title": "The Litigation Brief"
+}

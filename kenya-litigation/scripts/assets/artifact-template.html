@@ -1,0 +1,1064 @@
+<!DOCTYPE html><script type="application/json" id="cowork-artifact-meta">
+{ "name": "The Litigation Brief", "schemaVersion": 1, "description": "The Litigation Brief on the Live Artifact Kit. Composed morning Leader from the Daily Briefs table over the live docket, schedule, and correspondence, with complete, snooze, and mark-handled write-back.",
+  "mcpTools": [ "mcp____AT_SERVER_UUID____list_records_for_table", "mcp____AT_SERVER_UUID____update_records_for_table", "mcp____GCAL_SERVER_UUID____list_events", "mcp____GMAIL_SERVER_UUID____search_threads", "mcp____GMAIL_SERVER_UUID____unlabel_thread" ], "mcpServerNames": [ "Airtable", "Google Calendar", "Gmail" ] }
+</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Litigation Brief &middot; __FIRM_NAME__</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper:       #f5efe3;
+    --paper-2:     #efe8d9;
+    --paper-hover: #ebe2ce;
+    --ink:         #1c1510;
+    --ink-soft:    #3d342a;
+    --muted:       #9a8f7e;
+    --muted-2:     #b8ad9a;
+    --rule:        #d4cbba;
+    --rule-soft:   #e6ddcc;
+    --accent:      #b8825a;
+    --accent-soft: rgba(184,130,90,0.10);
+    --alert:       #b83030;
+    --ok:          #1a7a40;
+    --info:        #2c3e9e;
+    --plum:        #5b2d8e;
+    --serif:       "New York","Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
+    --sans:        -apple-system,BlinkMacSystemFont,"Helvetica Neue","Inter",sans-serif;
+    --ease:        cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 1.45;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap { padding: 26px 30px 40px; max-width: 1180px; margin: 0 auto; }
+
+  /* ═════════ MASTHEAD (Style 4) ═════════ */
+  .masthead { position: relative; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+  .mast-eyebrows {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--sans);
+    font-size: 9px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .mast-eyebrows .l { display: flex; align-items: baseline; gap: 10px; }
+  .mast-eyebrows .l strong {
+    font-family: var(--serif); font-weight: 500; font-style: italic;
+    font-size: 13px; letter-spacing: 0.4px; text-transform: none; color: var(--ink-soft);
+  }
+  .mast-firm {
+    text-align: center; font-family: var(--serif); font-weight: 300;
+    font-size: 44px; letter-spacing: -0.4px; line-height: 1.04;
+    margin: 14px 0 12px; color: var(--ink); cursor: default;
+  }
+  .mast-firm .amp {
+    font-style: italic; font-weight: 400; color: var(--accent);
+    font-family: "Hoefler Text","Baskerville","New York",Georgia,serif; padding: 0 3px;
+  }
+  .mast-publication {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    font-family: var(--sans); font-size: 10px; font-weight: 700;
+    letter-spacing: 3.4px; text-transform: uppercase; color: var(--muted);
+  }
+  .mast-publication::before, .mast-publication::after {
+    content: ''; height: 1px; width: 50px; background: var(--rule);
+  }
+
+  /* ═════════ DEGRADED / STALE BANNER ═════════ */
+  .degraded { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.3px; color: var(--alert); background: #fbefef; border: 1px solid #e9c0c0; border-radius: 4px; padding: 8px 12px; margin-bottom: 14px; }
+
+  /* ═════════ THE LEADER ═════════ */
+  .leader { padding: 18px 0 20px; border-bottom: 1px solid var(--rule); }
+  .leader-label { font-family: var(--sans); font-size: 10px; font-weight: 800; letter-spacing: 2.4px; text-transform: uppercase; color: var(--ink-soft); display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .leader-label::before { content: '—'; color: var(--muted-2); }
+  .leader-note { font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.55; color: var(--ink-soft); }
+  .leader-stamp { font-family: var(--sans); font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+  .leader-stale { background: var(--accent-soft); border-radius: 4px; padding: 16px 14px; }
+
+  /* ═════════ GRID SECTIONS ═════════ */
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    padding-top: 22px;
+  }
+  @media (max-width: 820px) { .cols { grid-template-columns: 1fr; gap: 24px; } }
+
+  .col > .sec + .sec { margin-top: 26px; }
+
+  .sec {
+    transition: background 500ms ease;
+    border-radius: 4px;
+    padding: 4px;
+    margin: -4px;
+  }
+  .sec.pulse {
+    background: var(--accent-soft);
+  }
+
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 12px;
+  }
+  .sec-head .l {
+    font-family: var(--sans);
+    font-size: 10px; font-weight: 800; letter-spacing: 2.4px; text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sec-head .l::before {
+    content: '—';
+    color: var(--muted-2);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .sec-head .r {
+    font-family: var(--sans);
+    font-size: 9px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .sec-head.red  .l { color: var(--alert); }
+  .sec-head.red  .l::before { color: #e8b8b8; }
+
+  /* ═════════ EMPTY ═════════ */
+  .empty-text {
+    font-style: italic; color: var(--muted-2);
+    font-size: 13px; padding: 8px 0;
+  }
+
+  /* ═════════ LOADING / ERROR ═════════ */
+  .loading-wrap {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; min-height: 420px; gap: 16px;
+    color: var(--muted); font-style: italic; font-size: 14px;
+  }
+  .spinner {
+    width: 28px; height: 28px;
+    border: 2px solid var(--rule);
+    border-top-color: var(--ink);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .error-msg { margin: 30px 18px; font-size: 13px; color: var(--alert); font-style: italic; }
+
+  /* ═════════ MODAL ═════════ */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(28,21,16,0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease);
+    padding: 20px;
+  }
+  .modal-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .modal-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    max-width: 540px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px 34px 26px;
+    position: relative;
+    transform: translateY(16px) scale(0.97);
+    opacity: 0;
+    transition: transform 260ms var(--ease), opacity 220ms var(--ease);
+    box-shadow: 0 40px 80px -20px rgba(28,21,16,0.35), 0 10px 30px -10px rgba(28,21,16,0.15);
+  }
+  .modal-overlay.show .modal-card {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  .modal-close {
+    position: absolute; top: 14px; right: 16px;
+    background: transparent; border: none;
+    width: 28px; height: 28px;
+    font-family: var(--serif);
+    font-size: 22px; color: var(--muted); cursor: pointer;
+    transition: color 150ms, background 150ms, transform 200ms var(--ease);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+  }
+  .modal-close:hover { color: var(--ink); background: var(--paper-2); transform: rotate(90deg); }
+  .modal-eyebrow {
+    font-family: var(--sans);
+    font-size: 9px; font-weight: 800; letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .modal-eyebrow::before {
+    content: ''; display: block; height: 1px; width: 18px; background: var(--rule);
+  }
+  .modal-title {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.22;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+    padding-right: 30px;
+  }
+  .modal-subtitle {
+    font-style: italic;
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .modal-meta {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 10px 14px;
+    margin: 18px 0 6px;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .modal-meta dt {
+    font-family: var(--sans);
+    font-size: 9px; font-weight: 800; letter-spacing: 1.4px;
+    text-transform: uppercase; color: var(--muted);
+    padding-top: 3px;
+  }
+  .modal-meta dd {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    word-wrap: break-word;
+  }
+  .modal-meta dd .chip, .modal-meta dd .badge { margin-right: 4px; }
+  .modal-body {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 14px 0 4px;
+    padding: 4px 0;
+  }
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--sans);
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 180ms var(--ease);
+    border: 1px solid;
+    line-height: 1;
+    text-decoration: none;
+    display: inline-flex; align-items: center;
+  }
+  .btn-primary {
+    background: var(--ink); color: var(--paper); border-color: var(--ink);
+  }
+  .btn-primary:hover {
+    background: var(--accent); border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px -2px rgba(184,130,90,0.4);
+  }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft); border-color: var(--rule);
+  }
+  .btn-ghost:hover { background: var(--paper-2); color: var(--ink); border-color: var(--muted-2); }
+  [data-scroll] { cursor: pointer; }
+  .pulse { background: var(--accent-soft); border-radius: 4px; transition: background 500ms ease; }
+</style>
+<style id="mak-theme">
+/* ══════════════════════════════════════════════════════════════════════════
+   MAK & Partners Advocates — dark house theme for the Litigation Brief.
+   MAK marketplace copy only. Injected after the shell + view styles by
+   apply-mak-theme.js. Component rules are scoped with .wrap so they beat the
+   runtime-injected DOMAIN_STYLES on specificity, not source order.
+   Palette drawn from the MAK Conveyancing Cycle Tracker: warm charcoal,
+   gold accent, cream ink. Neutrals are tinted toward the brand hue, never
+   pure black or white.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: dark;
+  --paper:       #16120d;   /* page — warm charcoal */
+  --paper-2:     #1e1810;   /* lifted panels / docket cards */
+  --paper-hover: #271f15;
+  --ink:         #ece4d4;   /* primary cream */
+  --ink-soft:    #cabfa9;   /* secondary */
+  --muted:       #918776;   /* caps micro-labels */
+  --muted-2:     #6f6656;
+  --rule:        #3a3024;   /* borders, visible on charcoal */
+  --rule-soft:   #2a2218;
+  --accent:      #f3c11c;   /* MAK gold */
+  --accent-soft: rgba(243,193,28,0.13);
+  --alert:       #e2615a;   /* overdue red, lifted for dark */
+  --ok:          #5cbd7f;
+  --info:        #7f95e6;
+  --plum:        #b98fe4;
+}
+
+/* Page surface (body rule in shell uses the vars, but set explicitly so the
+   charcoal reaches the full viewport behind the centered column). */
+html, body { background: var(--paper); }
+
+/* ═════════ MASTHEAD — swap the text firm name for the MAK logo ═════════ */
+.wrap .mast-firm {
+  font-size: 0 !important;
+  line-height: 0;
+  height: 72px;
+  margin: 18px 0 14px;
+  background-image: url("data:image/png;base64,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");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+.wrap .mast-firm .amp { display: none; }
+.wrap .mast-publication::before,
+.wrap .mast-publication::after { background: var(--rule); }
+
+/* ═════════ DEGRADED / STALE BANNER ═════════ */
+.wrap .degraded { background: #2a1a17; border-color: #5c322d; color: #e8837d; }
+
+/* ═════════ BADGES ═════════ */
+.wrap .badge-present { color: #e8837d; border-color: #55302c; background: #2a1a17; }
+.wrap .badge-reply   { color: var(--accent); border-color: #4b3b18; background: #241d0f; }
+.wrap .badge-video   { color: #c1a4ec; border-color: #3b3050; background: #211a2c; }
+
+/* ═════════ DOCKET / PRIORITY CHIPS ═════════ */
+.wrap .docket-card   { background: var(--paper-2); border-color: var(--rule); }
+.wrap .docket-card:hover { border-color: var(--muted-2); }
+.wrap .chip-high     { background: #391f1d; color: #ec847d; }
+.wrap .chip-medium   { background: #33280f; color: #e6bd5a; }
+.wrap .chip-low      { background: #17291d; color: #6fca8f; }
+.wrap .chip-type     { background: #1b2340; color: #93a3ea; }
+.wrap .chip-overdue  { background: #c8463f; color: #17120c; }
+.wrap .chip-hearing  { background: var(--info); color: #14110b; }
+
+/* ═════════ AVATARS ═════════ */
+/* Initials sit on generated mid-tone circles; keep light text but darken the
+   ring shadow so it reads on charcoal. */
+.wrap .mail-row:hover .mail-avatar { box-shadow: 0 4px 14px rgba(0,0,0,0.45); }
+
+</style>
+</head><body>
+<div id="root"><div class="loading-wrap"><div class="spinner"></div>Loading…</div></div>
+<div id="modal-root" class="modal-overlay" aria-hidden="true"><div class="modal-card" role="dialog" aria-modal="true"><button class="modal-close" data-modal-close>&times;</button><div id="modal-content"></div></div></div>
+<script id="kit-js">
+(function (factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof window !== 'undefined') window.ArtifactKit = api;
+})(function () {
+  'use strict';
+  function esc(s) { return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function nairobiDate(d, tz) { return new Intl.DateTimeFormat('en-CA', { timeZone: tz || 'Africa/Nairobi' }).format(typeof d === 'string' ? new Date(d) : d); }
+  function addDays(ymd, n) { const d = new Date(ymd + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().split('T')[0]; }
+  function daysDiff(from, to) { return Math.round((new Date(to) - new Date(from)) / 86400000); }
+  function fmtTime(iso, tz) { if (!iso) return ''; return new Intl.DateTimeFormat('en-KE', { timeZone: tz || 'Africa/Nairobi', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(iso)); }
+  function fmtDate(ymd, tz) { if (!ymd) return ''; return new Intl.DateTimeFormat('en-KE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: tz || 'Africa/Nairobi' }).format(new Date(ymd + 'T12:00:00Z')); }
+  function fmtDateTime(iso, tz) { if (!iso) return ''; return new Intl.DateTimeFormat('en-KE', { timeZone: tz || 'Africa/Nairobi', weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(iso)); }
+  function relTime(iso, tz) { if (!iso) return ''; const d = new Date(iso), now = new Date(); const h = (now - d) / 3600000; if (h < 1) return Math.max(1, Math.floor(h * 60)) + 'm ago'; if (h < 24) return fmtTime(iso, tz); if (h < 48) return 'Yesterday'; const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return M[d.getMonth()] + ' ' + d.getDate(); }
+  function _parse(r) { if (!r || r.isError) return null; if (r.structuredContent) return r.structuredContent; if (r.content && r.content.length) { const t = r.content.find(c => c.type === 'text'); if (t) { try { return JSON.parse(t.text); } catch (e) {} } } return r; }
+  function parseAT(r) { const d = _parse(r); return d && d.records ? d : null; }
+  function parseCal(r) { const d = _parse(r) || {}; return d.events || d.items || []; }
+  function parseGmail(r) { const d = _parse(r) || {}; return d.threads || []; }
+  function splitFirmAmpersand(name) { return esc(name).replace(/&amp;/g, '<span class="amp">&amp;</span>'); }
+  function sourceHealth(raw) { let obj = {}; try { obj = JSON.parse(raw || '{}'); } catch (e) { obj = {}; } const up = [], down = []; for (const k of Object.keys(obj)) (obj[k] ? up : down).push(k); return { up, down }; }
+  function selectEdition(rows, { today, F }) { const sorted = [...(rows || [])].sort((a, b) => (b.cellValuesByFieldId[F.date] || '').localeCompare(a.cellValuesByFieldId[F.date] || '')); if (!sorted.length) return { note: null, stale: false, status: null, composedAt: null, editionNo: null, health: null }; const todayRow = sorted.find(r => r.cellValuesByFieldId[F.date] === today); const row = todayRow || sorted[0]; const c = row.cellValuesByFieldId; return { note: c[F.note] || null, stale: !todayRow, status: c[F.status] ? (c[F.status].name || c[F.status]) : null, composedAt: c[F.composedAt] || null, editionNo: c[F.editionNo] != null ? c[F.editionNo] : null, health: c[F.health] || null }; }
+  async function runQueries(queries, { cowork, uuids }) {
+    const out = {};
+    const results = await Promise.all(queries.map(q => {
+      const tool = `mcp__${uuids[q.server]}__${q.tool}`;
+      const args = q.server === 'AT' ? Object.assign({ baseId: q.baseId }, q.args) : (q.args || {});
+      return cowork.callMcpTool(tool, args).then(r => ({ q, r })).catch(() => ({ q, r: null }));
+    }));
+    for (const { q, r } of results) {
+      out[q.id] = q.server === 'AT' ? parseAT(r) : q.server === 'GCAL' ? parseCal(r) : parseGmail(r);
+    }
+    return out;
+  }
+  async function doWrite(cowork, tool, args) { try { const r = await cowork.callMcpTool(tool, args); return !(r && r.isError); } catch (e) { return false; } }
+  function buildBanner({ stale, health }) { const h = health ? sourceHealth(health) : { down: [] }; const m = []; if (stale) m.push("Today's edition has not run yet. Showing the most recent Leader."); if (h.down.length) m.push('Enrichment unavailable: ' + h.down.join(', ') + '.'); return m.length ? `<div class="degraded">${esc(m.join(' '))}</div>` : ''; }
+  return { esc, nairobiDate, addDays, daysDiff, fmtTime, fmtDate, fmtDateTime, relTime, parseAT, parseCal, parseGmail, splitFirmAmpersand, sourceHealth, selectEdition, runQueries, doWrite, buildBanner };
+});
+
+</script>
+<script id="view-js">
+// view.js — The Litigation Brief domain view on the Live Artifact Kit.
+// Ported from scripts/assets/brief-template.html (the two-column docket /
+// schedule / correspondence / tasks middle). The shell owns the masthead,
+// Leader, banner, fetch, and registration; this view owns only the domain
+// section, its data shaping, its actions, and its modals.
+(function (factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof window !== 'undefined') window.ArtifactView = api;
+})(function () {
+  'use strict';
+
+  /* ── litigation tokens (resolved at install by apply-ids) ───────── */
+  const DL  = { desc:'__F_DL_DESC__', due:'__F_DL_DUE__', type:'__F_DL_TYPE__', priority:'__F_DL_PRIORITY__', status:'__F_DL_STATUS__', matter:'__F_DL_MATTER__' };
+  const TSK = { desc:'__F_TSK_DESC__', due:'__F_TSK_DUE__', priority:'__F_TSK_PRIORITY__', status:'__F_TSK_STATUS__', matter:'__F_TSK_MATTER__', assigned:'__F_TSK_ASSIGNED__' };
+  const DL_TBL = '__AT_DL_TBL__', TSK_TBL = '__AT_TSK_TBL__';
+  // The Gmail server UUID is resolved at install by apply-ids (or left as the
+  // absent sentinel when Gmail is not connected). The view keeps its own copy
+  // because the shell does not pass server UUIDs into the modal ctx; modals get
+  // only { ...ctx, shaped }. Gating the "Mark Handled" button on ctx.GMAIL would
+  // therefore always be false. This module-level const restores the original
+  // brief-template.html behaviour (button shows only when Gmail is wired).
+  const GMAIL_UUID = '__GMAIL_SERVER_UUID__';
+  const GMAIL_ON = GMAIL_UUID && GMAIL_UUID !== '__GMAIL_UUID_ABSENT__';
+
+  /* ═════════ DOMAIN LOGIC (pure, tested in view.test.js) ═════════ */
+
+  function categoriseDeadlines(records, { today, tomorrow, tz, K }) {
+    const overdue = [], hearingsToday = [], dueToday = [], dueTomorrow = [];
+    for (const r of records) {
+      const c = r.cellValuesByFieldId;
+      if (c[DL.status] && c[DL.status].name !== 'Pending') continue;
+      const due = c[DL.due]; if (!due) continue;
+      const d = K.nairobiDate(due, tz);
+      const isH = c[DL.type] && c[DL.type].name === 'Hearing';
+      if (d < today) overdue.push(r);
+      else if (d === today) (isH ? hearingsToday : dueToday).push(r);
+      else if (d === tomorrow) dueTomorrow.push(r);
+    }
+    return { overdue, hearingsToday, dueToday, dueTomorrow };
+  }
+
+  function filterOpenTasks(records, { today }) {
+    return records.filter(r => {
+      const c = r.cellValuesByFieldId;
+      const s = c[TSK.status];
+      if (!s || (s.name !== 'To Do' && s.name !== 'In Progress')) return false;
+      const d = c[TSK.due];
+      return d && d <= today;
+    });
+  }
+
+  function isAutoSender(sender) {
+    return /no-?reply|noreply|notifications?@|mailer-?daemon|support@|info@|hello@|newsletter|bounce|donotreply|alert@/i.test(sender || '');
+  }
+
+  function shape(raw, ctx) {
+    const { today, tomorrow, tz, K } = ctx;
+
+    const dlData = raw.deadlines;
+    const tskData = raw.tasks;
+    // The kit passes query args verbatim (no today-substitution), so the
+    // calendar query fetches a window and we narrow to today here, where
+    // ctx.today is available.
+    const calEvts = (raw.calendar || [])
+      .filter(ev => {
+        const t = ev.start && (ev.start.dateTime || ev.start.date);
+        return t && K.nairobiDate(t, tz) === today;
+      })
+      .sort((a, b) => (a.start && (a.start.dateTime || a.start.date) || '').localeCompare(b.start && (b.start.dateTime || b.start.date) || ''));
+    const allThreads = raw.mail || [];
+
+    const mailThreads = allThreads.filter(t => {
+      const lastMsg = t.messages && t.messages[t.messages.length - 1];
+      return lastMsg && !isAutoSender(lastMsg.sender);
+    }).slice(0, 6);
+
+    const records = (dlData && dlData.records) || [];
+    const pending = records.filter(r => r.cellValuesByFieldId[DL.status] && r.cellValuesByFieldId[DL.status].name === 'Pending');
+    const cat = categoriseDeadlines(records, { today, tomorrow, tz, K });
+    const { overdue, hearingsToday, dueToday, dueTomorrow } = cat;
+    overdue.sort((a, b) => (a.cellValuesByFieldId[DL.due] || '').localeCompare(b.cellValuesByFieldId[DL.due] || ''));
+    hearingsToday.sort((a, b) => (a.cellValuesByFieldId[DL.due] || '').localeCompare(b.cellValuesByFieldId[DL.due] || ''));
+
+    const tasks = filterOpenTasks((tskData && tskData.records) || [], { today })
+      .sort((a, b) => (a.cellValuesByFieldId[TSK.due] || '').localeCompare(b.cellValuesByFieldId[TSK.due] || ''));
+
+    return {
+      calEvts, mailThreads, allThreads,
+      overdue, hearingsToday, dueToday, dueTomorrow,
+      pending, tasks,
+      hasAirtable: !!dlData,
+    };
+  }
+
+  /* ═════════ PRESENTATION HELPERS ═════════ */
+
+  function isVideo(loc) { return /zoom|meet\.google|cal\.com\/video|teams\.microsoft|whereby/i.test(loc || ''); }
+
+  function fmtDeadlineTime(iso, tz) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (d.getUTCHours() === 0 && d.getUTCMinutes() === 0) return '';
+    return new Intl.DateTimeFormat('en-KE', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(d);
+  }
+  function fmtCalTime(start, tz) {
+    if (!start || (!start.dateTime && !start.date)) return 'All day';
+    if (start.date && !start.dateTime) return 'All day';
+    return new Intl.DateTimeFormat('en-KE', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(start.dateTime));
+  }
+  function durationMin(ev) {
+    if (!ev || !ev.start || !ev.start.dateTime || !ev.end || !ev.end.dateTime) return null;
+    return Math.round((new Date(ev.end.dateTime) - new Date(ev.start.dateTime)) / 60000);
+  }
+  function fmtDur(mins) { if (mins == null) return 'All day'; if (mins < 60) return mins + ' min'; const h = Math.floor(mins / 60), m = mins % 60; return m ? `${h}h ${m}m` : `${h}h`; }
+  function totalFocusMinsRemaining(events) {
+    const now = new Date();
+    const endOfDay = new Date(now); endOfDay.setHours(18, 0, 0, 0);
+    if (now >= endOfDay) return 0;
+    let busy = 0;
+    for (const ev of events) {
+      if (!ev || !ev.start || !ev.start.dateTime || !ev.end || !ev.end.dateTime) continue;
+      const s = new Date(Math.max(new Date(ev.start.dateTime), now));
+      const e = new Date(Math.min(new Date(ev.end.dateTime), endOfDay));
+      if (e > s) busy += (e - s) / 60000;
+    }
+    return Math.max(0, Math.round((endOfDay - now) / 60000 - busy));
+  }
+  function fmtFocus(mins) { if (!mins) return '0m'; const h = Math.floor(mins / 60), m = mins % 60; return h ? (m ? `${h}h ${m}m` : `${h}h`) : `${m}m`; }
+  function fmtLongDate(ymd, tz) {
+    if (!ymd) return '';
+    return new Intl.DateTimeFormat('en-KE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: tz }).format(new Date(ymd + 'T12:00:00Z'));
+  }
+  function fmtFullDate(isoStr, tz) {
+    if (!isoStr) return '';
+    return new Intl.DateTimeFormat('en-KE', { timeZone: tz, weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(isoStr));
+  }
+  function senderDisplay(raw) {
+    if (!raw) return { name: 'Unknown', initial: '?', email: '' };
+    const m = raw.match(/^"?([^"<]+)"?\s*<([^>]+)>/);
+    if (m) {
+      const full = m[1].trim();
+      const email = m[2].trim();
+      const parts = full.split(/\s+/);
+      const initials = parts.length >= 2 ? (parts[0][0] + parts[parts.length - 1][0]) : full.slice(0, 2);
+      return { name: full, initial: initials, email };
+    }
+    const atIdx = raw.indexOf('@');
+    if (atIdx > 0) { const n = raw.substring(0, atIdx); return { name: n, initial: n.slice(0, 2), email: raw }; }
+    return { name: raw, initial: (raw[0] || '?'), email: '' };
+  }
+  function avatarColor(name) {
+    const palette = ['#7a8c6d', '#8a6d4e', '#6b7a9e', '#8a5d5d', '#6e5d8a', '#5d8a8a', '#a88a5a', '#8a7055'];
+    let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) | 0;
+    return palette[Math.abs(h) % palette.length];
+  }
+  function needsReply(msg) {
+    const subj = (msg && msg.subject || '').toLowerCase();
+    const snip = (msg && msg.snippet || '').toLowerCase();
+    if (/\?$|\?\s/.test(subj) || /\?/.test(snip.slice(0, 180))) return true;
+    if (/please (confirm|advise|review|respond|reply)|awaiting your|let me know|could you|can you|would you|by (end of|cob|eod)/i.test(snip)) return true;
+    return false;
+  }
+
+  /* ═════════ DOMAIN STYLES ═════════ */
+  // The shell ships only shared chrome CSS (masthead, banner, leader, sec,
+  // modal, btn). The litigation middle's CSS — hero stats, schedule rows,
+  // correspondence rows, docket card, deadline rows, the clickable hover —
+  // is domain-specific and lives with the view. Ported verbatim from
+  // brief-template.html so the re-based Brief matches the prior one.
+  const DOMAIN_STYLES = `
+  /* ═════════ GREETING + STATS ═════════ */
+  .hero { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 28px; align-items: center; padding: 16px 0 18px; border-bottom: 1px solid var(--rule); }
+  .hero-greet { font-style: italic; font-size: 15px; color: var(--ink-soft); line-height: 1.5; }
+  .hero-greet b { font-style: normal; font-weight: 600; color: var(--ink); }
+  .hero-stats { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .hstat { text-align: left; min-width: 70px; padding: 8px 12px; border-radius: 5px; cursor: pointer; transition: background 200ms var(--ease), transform 200ms var(--ease); position: relative; }
+  .hstat:hover { background: var(--accent-soft); transform: translateY(-1px); }
+  .hstat:hover .hstat-num { color: var(--accent); }
+  .hstat:hover .hstat-num.alert { color: var(--alert); }
+  .hstat:hover .hstat-num.ok { color: var(--ok); }
+  .hstat:active { transform: translateY(0); }
+  .hstat-num { display: block; font-size: 26px; font-weight: 300; line-height: 1; color: var(--ink); letter-spacing: -0.3px; transition: color 180ms ease; }
+  .hstat-num.alert { color: var(--alert); }
+  .hstat-num.ok    { color: var(--ok); }
+  .hstat-label { display: block; font-family: var(--sans); font-size: 8.5px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+  /* ═════════ CLICKABLE ROW BASE ═════════ */
+  .clickable { cursor: pointer; position: relative; transition: background 180ms var(--ease), transform 180ms var(--ease), padding 180ms var(--ease); margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; border-radius: 4px; }
+  .clickable::after { content: '→'; position: absolute; right: 10px; top: 50%; transform: translateY(-50%) translateX(-4px); font-family: var(--sans); font-size: 14px; color: var(--accent); opacity: 0; transition: opacity 220ms var(--ease), transform 220ms var(--ease); pointer-events: none; }
+  .clickable:hover { background: var(--accent-soft); }
+  .clickable:hover::after { opacity: 1; transform: translateY(-50%) translateX(0); }
+  .clickable:active { transform: scale(0.998); }
+
+  /* ═════════ SCHEDULE ═════════ */
+  .cal-row { display: grid; grid-template-columns: 70px auto 1fr; gap: 14px; padding: 14px 12px; border-bottom: 1px solid var(--rule-soft); align-items: flex-start; }
+  .cal-row:last-child { border-bottom: none; }
+  .cal-when { text-align: left; }
+  .cal-when .t { font-size: 15px; font-weight: 400; color: var(--ink); line-height: 1; font-feature-settings: "lnum"; transition: color 180ms ease; }
+  .cal-when .d { display: block; margin-top: 5px; font-family: var(--sans); font-size: 9px; font-weight: 500; color: var(--muted); letter-spacing: 0.6px; }
+  .cal-marker { width: 9px; height: 9px; border-radius: 50%; background: transparent; border: 1.5px solid var(--muted-2); margin-top: 7px; transition: transform 220ms var(--ease), box-shadow 220ms var(--ease); }
+  .cal-row:hover .cal-marker { transform: scale(1.35); box-shadow: 0 0 0 4px rgba(184,130,90,0.12); }
+  .cal-marker.solid { background: var(--ink); border-color: var(--ink); }
+  .cal-marker.present { background: var(--alert); border-color: var(--alert); }
+  .cal-marker.video { background: var(--plum); border-color: var(--plum); }
+  .cal-info { min-width: 0; }
+  .cal-title { font-size: 17px; font-weight: 500; color: var(--ink); line-height: 1.25; letter-spacing: -0.2px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; transition: color 180ms ease; }
+  .cal-row:hover .cal-title { color: var(--accent); }
+  .cal-desc { font-style: italic; color: var(--ink-soft); font-size: 13px; line-height: 1.45; margin-top: 4px; }
+  .cal-meta { font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  .cal-meta .sep { margin: 0 6px; color: var(--muted-2); }
+
+  .badge { display: inline-block; font-family: var(--sans); font-size: 8px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; padding: 3px 7px; border-radius: 11px; border: 1px solid; line-height: 1; vertical-align: 2px; }
+  .badge-present { color: var(--alert); border-color: #e9c0c0; background: #fbefef; }
+  .badge-reply   { color: var(--accent); border-color: #e6cdb4; background: #faf1e4; }
+  .badge-video   { color: var(--plum); border-color: #d7c6ea; background: #f3ecfa; }
+
+  /* ═════════ CORRESPONDENCE ═════════ */
+  .mail-row { display: grid; grid-template-columns: 36px 1fr auto; gap: 14px; padding: 14px 12px; border-bottom: 1px solid var(--rule-soft); align-items: flex-start; }
+  .mail-row:last-child { border-bottom: none; }
+  .mail-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size: 12px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.3px; transition: transform 240ms var(--ease), box-shadow 240ms var(--ease); }
+  .mail-row:hover .mail-avatar { transform: scale(1.08) rotate(-3deg); box-shadow: 0 4px 14px rgba(28,21,16,0.18); }
+  .mail-body { min-width: 0; }
+  .mail-head { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; flex-wrap: wrap; }
+  .mail-sender { font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--ink); }
+  .mail-subject { font-size: 14.5px; font-weight: 500; color: var(--ink); line-height: 1.3; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 180ms ease; }
+  .mail-row:hover .mail-subject { color: var(--accent); }
+  .mail-snippet { font-style: italic; font-size: 12.5px; color: var(--ink-soft); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mail-time { font-family: var(--sans); font-size: 10px; color: var(--muted); letter-spacing: 0.3px; white-space: nowrap; padding-top: 3px; }
+
+  /* ═════════ DOCKET (deadlines) ═════════ */
+  .docket-card { background: var(--paper-2); border: 1px solid var(--rule); padding: 16px 18px; border-radius: 3px; transition: border-color 200ms ease, box-shadow 200ms ease; }
+  .docket-card:hover { border-color: var(--muted-2); }
+  .docket-group { margin-bottom: 14px; }
+  .docket-group:last-child { margin-bottom: 0; }
+  .docket-group-label { font-family: var(--sans); font-size: 9px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 6px; }
+  .docket-group-label.alert { color: var(--alert); }
+  .docket-group-label.hearing { color: var(--info); }
+  .docket-group-label.today { color: var(--ink-soft); }
+  .docket-group-label.tomorrow { color: var(--muted); }
+  .dl-row { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 11px 12px; border-bottom: 1px solid var(--rule-soft); align-items: baseline; }
+  .dl-row:last-child { border-bottom: none; }
+  .dl-when { font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); min-width: 62px; transition: color 180ms ease; }
+  .dl-when.alert { color: var(--alert); }
+  .dl-title { font-size: 14px; color: var(--ink); line-height: 1.35; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; transition: color 180ms ease; }
+  .dl-row:hover .dl-title { color: var(--accent); }
+  .dl-matter { font-style: italic; color: var(--muted); font-size: 12px; margin-left: 2px; }
+  .chip { display: inline-block; font-family: var(--sans); font-size: 8px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; line-height: 1.3; vertical-align: 1px; }
+  .chip-high    { background: #fde8e8; color: #b83030; }
+  .chip-medium  { background: #fef3d0; color: #9a6a00; }
+  .chip-low     { background: #e8f5ee; color: var(--ok); }
+  .chip-type    { background: #e8eeff; color: var(--info); }
+  .chip-overdue { background: #b83030; color: #fff; }
+  .chip-hearing { background: var(--info); color: #fff; }
+  `;
+
+  /* ═════════ RENDER MIDDLE ═════════ */
+
+  function renderMiddle(s, ctx) {
+    const { today, tz, K } = ctx;
+    const esc = K.esc;
+
+    const priorityChip = p => { if (!p) return ''; const n = p.name || p, cls = n === 'High' ? 'chip-high' : n === 'Medium' ? 'chip-medium' : 'chip-low'; return `<span class="chip ${cls}">${esc(n)}</span>`; };
+    const typeChip = t => t ? `<span class="chip chip-type">${esc(t.name || t)}</span>` : '';
+    const matterName = m => m && m.length ? esc(m[0].name) : '';
+
+    function calRow(ev, id) {
+      const time = fmtCalTime(ev.start, tz);
+      const dur = durationMin(ev);
+      const title = ev.summary || 'Untitled event';
+      const loc = ev.location || '';
+      const vid = isVideo(loc);
+      const guests = (ev.attendees || []).filter(a => !a.self).length;
+      const userPresents = (ev.attendees || []).some(a => a.self && a.organizer) || /present|demo|review|pitch/i.test(title);
+      const isPast = ev.start && ev.start.dateTime && new Date(ev.start.dateTime) < new Date();
+      let marker = 'cal-marker';
+      if (userPresents) marker += ' present';
+      else if (vid) marker += ' video';
+      else if (isPast) marker += ' solid';
+      const desc = ev.description ? ev.description.replace(/<[^>]+>/g, '').split('\n')[0].slice(0, 90) : '';
+      const metaParts = [];
+      if (vid) metaParts.push('Video call');
+      else if (loc) metaParts.push(esc(loc.slice(0, 36)));
+      if (guests > 0) metaParts.push(`${guests} guest${guests > 1 ? 's' : ''}`);
+      return `<div class="cal-row clickable" data-modal="cal" data-id="${id}" role="button" tabindex="0">
+        <div class="cal-when"><span class="t">${esc(time)}</span><span class="d">${esc(fmtDur(dur))}</span></div>
+        <div class="${marker}"></div>
+        <div class="cal-info">
+          <div class="cal-title">${esc(title)}${userPresents ? '<span class="badge badge-present">You Present</span>' : ''}</div>
+          ${desc ? `<div class="cal-desc">${esc(desc)}</div>` : ''}
+          ${metaParts.length ? `<div class="cal-meta">${metaParts.join(' <span class="sep">·</span> ')}</div>` : ''}
+        </div>
+      </div>`;
+    }
+
+    function mailRow(thread, id) {
+      const msg = thread.messages && thread.messages[thread.messages.length - 1]; if (!msg) return '';
+      const sd = senderDisplay(msg.sender);
+      const color = avatarColor(sd.name);
+      const snippet = (msg.snippet || '').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+      const reply = needsReply(msg);
+      return `<div class="mail-row clickable" data-modal="mail" data-id="${id}" role="button" tabindex="0">
+        <div class="mail-avatar" style="background:${color}">${esc(sd.initial)}</div>
+        <div class="mail-body">
+          <div class="mail-head"><span class="mail-sender">${esc(sd.name)}</span>${reply ? '<span class="badge badge-reply">Needs Reply</span>' : ''}</div>
+          <div class="mail-subject">${esc(msg.subject || '(no subject)')}</div>
+          <div class="mail-snippet">${esc(snippet.slice(0, 140))}</div>
+        </div>
+        <div class="mail-time">${K.relTime(msg.date, tz)}</div>
+      </div>`;
+    }
+
+    function dlRowDocket(r, mode, id) {
+      const f = r.cellValuesByFieldId;
+      const desc = f[DL.desc] || 'Untitled';
+      const due = f[DL.due];
+      const time = due ? fmtDeadlineTime(due, tz) : '';
+      const d = due ? K.nairobiDate(due, tz) : null;
+      const ov = d && d < today ? K.daysDiff(d, today) : 0;
+      const matter = matterName(f[DL.matter]);
+      const typ = f[DL.type];
+      const isHearing = typ && typ.name === 'Hearing';
+      let when = '';
+      if (mode === 'overdue') when = `<span class="dl-when alert">${ov}d late</span>`;
+      else if (mode === 'hearing') when = `<span class="dl-when">${esc(time || 'Hearing')}</span>`;
+      else if (mode === 'today') when = `<span class="dl-when">${esc(time || 'Today')}</span>`;
+      else when = `<span class="dl-when">Tomorrow</span>`;
+      const chips = [];
+      if (isHearing && mode !== 'hearing') chips.push('<span class="chip chip-hearing">Hearing</span>');
+      else if (typ && mode !== 'hearing') chips.push(typeChip(typ));
+      if (f[DL.priority]) chips.push(priorityChip(f[DL.priority]));
+      return `<div class="dl-row clickable" data-modal="dl" data-id="${mode}:${id}" role="button" tabindex="0">
+        ${when}
+        <div class="dl-title">${esc(desc)}${matter ? `<span class="dl-matter">— ${matter}</span>` : ''}${chips.length ? '&nbsp;' + chips.join(' ') : ''}</div>
+      </div>`;
+    }
+
+    function tskRowDocket(r, id) {
+      const f = r.cellValuesByFieldId;
+      const desc = f[TSK.desc] || 'Untitled';
+      const due = f[TSK.due];
+      const ov = due ? K.daysDiff(due, today) : 0;
+      const asgn = f[TSK.assigned];
+      const when = ov > 0 ? `<span class="dl-when alert">${ov}d late</span>` : `<span class="dl-when">Today</span>`;
+      const chips = [];
+      if (f[TSK.priority]) chips.push(priorityChip(f[TSK.priority]));
+      return `<div class="dl-row clickable" data-modal="tsk" data-id="${id}" role="button" tabindex="0">
+        ${when}
+        <div class="dl-title">${esc(desc)}${asgn && asgn.length ? `<span class="dl-matter">— ${esc(asgn[0].name)}</span>` : ''}${chips.length ? '&nbsp;' + chips.join(' ') : ''}</div>
+      </div>`;
+    }
+
+    function secHead(title, right, cls) {
+      return `<div class="sec-head ${cls || ''}"><span class="l">${esc(title)}</span>${right ? `<span class="r">${esc(right)}</span>` : ''}</div>`;
+    }
+    function section(title, rightText, items, renderFn, emptyMsg, cls, secId) {
+      return `<div class="sec" ${secId ? `id="${secId}"` : ''}>
+        ${secHead(title, rightText, cls)}
+        ${items.length ? items.map((it, i) => renderFn(it, i)).join('') : `<div class="empty-text">${esc(emptyMsg)}</div>`}
+      </div>`;
+    }
+
+    const { calEvts, mailThreads, allThreads, overdue, hearingsToday, dueToday, dueTomorrow, pending, tasks } = s;
+
+    const needsReplyCount = mailThreads.filter(t => {
+      const msg = t.messages && t.messages[t.messages.length - 1];
+      return needsReply(msg);
+    }).length;
+    const focusMin = totalFocusMinsRemaining(calEvts);
+    const pendingCount = pending.length;
+    const overdueCount = overdue.length;
+
+    const scheduleRight = calEvts.length ? (focusMin > 0 ? `${fmtFocus(focusMin)} focus remaining` : `${calEvts.length} events`) : 'Clear day';
+    const mailRight = allThreads.length ? (needsReplyCount ? `${allThreads.length} unread · ${needsReplyCount} need reply` : `${allThreads.length} unread`) : 'Inbox clear';
+    const docketRight = overdueCount ? `${overdueCount} overdue · ${pendingCount} pending` : `${pendingCount} pending`;
+    const tasksRight = tasks.length ? `${tasks.length} open` : 'All clear';
+
+    return `
+      <style>${DOMAIN_STYLES}</style>
+      <div class="hero">
+        <div class="hero-greet">Here is everything that matters today.</div>
+        <div class="hero-stats">
+          <div class="hstat" data-scroll="sec-schedule" role="button" tabindex="0" title="Today's Schedule"><span class="hstat-num">${calEvts.length}</span><span class="hstat-label">Meetings</span></div>
+          <div class="hstat" data-scroll="sec-mail" role="button" tabindex="0" title="Correspondence"><span class="hstat-num">${allThreads.length}</span><span class="hstat-label">Unread</span></div>
+          <div class="hstat" data-scroll="sec-docket" role="button" tabindex="0" title="Hearings Today"><span class="hstat-num">${hearingsToday.length}</span><span class="hstat-label">Hearings</span></div>
+          <div class="hstat" data-scroll="sec-docket" role="button" tabindex="0" title="${overdueCount ? 'Overdue' : 'Pending'}"><span class="hstat-num ${overdueCount ? 'alert' : 'ok'}">${overdueCount || pendingCount}</span><span class="hstat-label">${overdueCount ? 'Overdue' : 'Pending'}</span></div>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="col">
+          <div id="sec-schedule">${section("Today's Schedule", scheduleRight, calEvts, calRow, 'No calendar events today', '')}</div>
+          ${section("Docket", docketRight, [], () => {}, '', 'red')}
+          <div class="sec" id="sec-docket" style="margin-top:-16px;">
+            <div class="docket-card">
+              ${overdue.length ? `<div class="docket-group"><div class="docket-group-label alert">Overdue</div>${overdue.map((r, i) => dlRowDocket(r, 'overdue', i)).join('')}</div>` : ''}
+              ${hearingsToday.length ? `<div class="docket-group"><div class="docket-group-label hearing">Hearings Today</div>${hearingsToday.map((r, i) => dlRowDocket(r, 'hearing', i)).join('')}</div>` : ''}
+              ${dueToday.length ? `<div class="docket-group"><div class="docket-group-label today">Due Today</div>${dueToday.map((r, i) => dlRowDocket(r, 'today', i)).join('')}</div>` : ''}
+              ${dueTomorrow.length ? `<div class="docket-group"><div class="docket-group-label tomorrow">Due Tomorrow</div>${dueTomorrow.map((r, i) => dlRowDocket(r, 'tomorrow', i)).join('')}</div>` : ''}
+              ${!overdue.length && !hearingsToday.length && !dueToday.length && !dueTomorrow.length ? '<div class="empty-text">Docket clear through tomorrow.</div>' : ''}
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div id="sec-mail">${section('Correspondence', mailRight, mailThreads, mailRow, 'Inbox clear — no unread messages', '')}</div>
+          <div id="sec-tasks">${section('Outstanding Tasks', tasksRight, tasks, tskRowDocket, 'No outstanding tasks due today', '')}</div>
+        </div>
+      </div>`;
+  }
+
+  /* ═════════ MODALS ═════════ */
+  // Each builder receives (id, ctx) where id indexes a docket group within
+  // the shaped store. The row's data-id carries "<bucket>:<index>" so a single
+  // delegated handler can resolve the record.
+
+  function pickDl(shaped, mode, idx) {
+    const map = { overdue: shaped.overdue, hearing: shaped.hearingsToday, today: shaped.dueToday, tomorrow: shaped.dueTomorrow };
+    return (map[mode] || [])[idx];
+  }
+
+  const modals = {
+    dl(id, ctx) {
+      const { tz, today, K, shaped } = ctx;
+      const [mode, idxStr] = (id || '').split(':');
+      const r = pickDl(shaped, mode, parseInt(idxStr, 10));
+      if (!r) return '';
+      const esc = K.esc;
+      const f = r.cellValuesByFieldId;
+      const desc = f[DL.desc] || 'Untitled';
+      const due = f[DL.due];
+      const time = due ? fmtDeadlineTime(due, tz) : '';
+      const d = due ? K.nairobiDate(due, tz) : null;
+      const ov = d && d < today ? K.daysDiff(d, today) : 0;
+      const matter = f[DL.matter] && f[DL.matter].length ? esc(f[DL.matter][0].name) : '';
+      const typ = f[DL.type];
+      const prio = f[DL.priority];
+      const isHearing = typ && typ.name === 'Hearing';
+      const eyebrow = mode === 'overdue' ? 'Docket · Overdue' : mode === 'hearing' ? 'Docket · Hearing Today' : mode === 'today' ? 'Docket · Due Today' : 'Docket · Due Tomorrow';
+      const dateLine = fmtLongDate(d, tz) + (time ? ' · ' + time : '');
+      const prioChip = prio ? `<span class="chip ${(prio.name || prio) === 'High' ? 'chip-high' : (prio.name || prio) === 'Medium' ? 'chip-medium' : 'chip-low'}">${esc(prio.name || prio)}</span>` : '';
+      return `
+        <div class="modal-eyebrow">${eyebrow}</div>
+        <div class="modal-title">${esc(desc)}${isHearing ? ' <span class="chip chip-hearing">Hearing</span>' : ''}</div>
+        <div class="modal-subtitle">${esc(dateLine)}${ov > 0 ? ` <span style="color:var(--alert);font-style:normal;font-weight:600;">· ${ov} days late</span>` : ''}</div>
+        <dl class="modal-meta">
+          ${matter ? `<dt>Matter</dt><dd>${matter}</dd>` : ''}
+          ${typ ? `<dt>Type</dt><dd>${esc(typ.name || typ)}</dd>` : ''}
+          ${prio ? `<dt>Priority</dt><dd>${prioChip}</dd>` : ''}
+          <dt>Status</dt><dd>${ov > 0 ? '<span style="color:var(--alert);font-weight:600;">Overdue</span>' : 'Pending'}</dd>
+        </dl>
+        <div class="modal-actions">
+          <button class="btn btn-primary" data-act="complete" data-table="${DL_TBL}" data-field="${DL.status}" data-value="Complete" data-id="${r.id}">Mark Complete</button>
+          <button class="btn btn-ghost" data-act="snooze" data-table="${DL_TBL}" data-field="${DL.due}" data-id="${r.id}">Snooze 1 day</button>
+          <button class="btn btn-ghost" data-modal-close>Close</button>
+        </div>`;
+    },
+
+    tsk(id, ctx) {
+      const { tz, today, K, shaped } = ctx;
+      const r = (shaped.tasks || [])[parseInt(id, 10)];
+      if (!r) return '';
+      const esc = K.esc;
+      const f = r.cellValuesByFieldId;
+      const desc = f[TSK.desc] || 'Untitled';
+      const due = f[TSK.due];
+      const ov = due ? K.daysDiff(due, today) : 0;
+      const matter = f[TSK.matter] && f[TSK.matter].length ? esc(f[TSK.matter][0].name) : '';
+      const asgn = f[TSK.assigned];
+      const prio = f[TSK.priority];
+      const status = f[TSK.status];
+      const dateLine = due ? fmtLongDate(due, tz) : 'No date';
+      const prioChip = prio ? `<span class="chip ${(prio.name || prio) === 'High' ? 'chip-high' : (prio.name || prio) === 'Medium' ? 'chip-medium' : 'chip-low'}">${esc(prio.name || prio)}</span>` : '';
+      return `
+        <div class="modal-eyebrow">Outstanding Task</div>
+        <div class="modal-title">${esc(desc)}</div>
+        <div class="modal-subtitle">${esc(dateLine)}${ov > 0 ? ` <span style="color:var(--alert);font-style:normal;font-weight:600;">· ${ov} days late</span>` : ''}</div>
+        <dl class="modal-meta">
+          ${matter ? `<dt>Matter</dt><dd>${matter}</dd>` : ''}
+          ${asgn && asgn.length ? `<dt>Assigned</dt><dd>${esc(asgn[0].name)}</dd>` : ''}
+          ${prio ? `<dt>Priority</dt><dd>${prioChip}</dd>` : ''}
+          ${status ? `<dt>Status</dt><dd>${esc(status.name || status)}</dd>` : ''}
+        </dl>
+        <div class="modal-actions">
+          <button class="btn btn-primary" data-act="complete" data-table="${TSK_TBL}" data-field="${TSK.status}" data-value="Done" data-id="${r.id}">Mark Complete</button>
+          <button class="btn btn-ghost" data-act="snooze" data-table="${TSK_TBL}" data-field="${TSK.due}" data-id="${r.id}">Snooze 1 day</button>
+          <button class="btn btn-ghost" data-modal-close>Close</button>
+        </div>`;
+    },
+
+    cal(id, ctx) {
+      const { tz, K, shaped } = ctx;
+      const ev = (shaped.calEvts || [])[parseInt(id, 10)];
+      if (!ev) return '';
+      const esc = K.esc;
+      const time = fmtCalTime(ev.start, tz);
+      const endTime = ev.end ? fmtCalTime(ev.end, tz) : '';
+      const dur = fmtDur(durationMin(ev));
+      const loc = ev.location || '';
+      const vid = isVideo(loc);
+      const desc = ev.description ? ev.description.replace(/<[^>]+>/g, '').trim() : '';
+      const attendees = (ev.attendees || []).filter(a => !a.self);
+      const link = ev.htmlLink || '';
+      const organizer = ev.organizer;
+      const userPresents = (ev.attendees || []).some(a => a.self && a.organizer) || /present|demo|review|pitch/i.test(ev.summary || '');
+      const attList = attendees.slice(0, 8).map(a => esc(a.displayName || (a.email ? a.email.split('@')[0] : 'guest'))).join(', ') + (attendees.length > 8 ? ` <span style="color:var(--muted);">+${attendees.length - 8} more</span>` : '');
+      return `
+        <div class="modal-eyebrow">Today's Schedule</div>
+        <div class="modal-title">${esc(ev.summary || 'Untitled event')}${userPresents ? ' <span class="badge badge-present">You Present</span>' : ''}</div>
+        <div class="modal-subtitle">${esc(time)}${endTime && endTime !== time ? ' – ' + esc(endTime) : ''} · ${esc(dur)}</div>
+        <dl class="modal-meta">
+          ${loc ? `<dt>Location</dt><dd>${vid ? '<span class="badge badge-video">Video</span> ' : ''}${esc(loc.slice(0, 160))}</dd>` : ''}
+          ${organizer && (organizer.displayName || organizer.email) ? `<dt>Organizer</dt><dd>${esc(organizer.displayName || organizer.email)}</dd>` : ''}
+          ${attendees.length ? `<dt>Attendees</dt><dd>${attList}</dd>` : ''}
+        </dl>
+        ${desc ? `<div class="modal-body">${esc(desc.slice(0, 600))}${desc.length > 600 ? '…' : ''}</div>` : ''}
+        <div class="modal-actions">
+          ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" class="btn btn-primary">Open in Calendar</a>` : ''}
+          <button class="btn btn-ghost" data-modal-close>Close</button>
+        </div>`;
+    },
+
+    mail(id, ctx) {
+      const { tz, K, shaped } = ctx;
+      const thread = (shaped.mailThreads || [])[parseInt(id, 10)];
+      if (!thread) return '';
+      const esc = K.esc;
+      const msg = thread.messages && thread.messages[thread.messages.length - 1];
+      if (!msg) return '';
+      const sd = senderDisplay(msg.sender);
+      const snippet = (msg.snippet || '').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+      const reply = needsReply(msg);
+      const threadLen = (thread.messages && thread.messages.length) || 1;
+      // GMAIL_ON is the module-level gate (the shell does not pass GMAIL into
+      // modal ctx). Resolved at install by apply-ids on __GMAIL_SERVER_UUID__.
+      const gmailOn = GMAIL_ON;
+      return `
+        <div class="modal-eyebrow">Correspondence</div>
+        <div class="modal-title">${esc(msg.subject || '(no subject)')}${reply ? ' <span class="badge badge-reply">Needs Reply</span>' : ''}</div>
+        <div class="modal-subtitle">From ${esc(sd.name)}${sd.email ? ' · ' + esc(sd.email) : ''}</div>
+        <dl class="modal-meta">
+          <dt>Received</dt><dd>${esc(fmtFullDate(msg.date, tz))}</dd>
+          ${threadLen > 1 ? `<dt>Thread</dt><dd>${threadLen} messages</dd>` : ''}
+          <dt>Status</dt><dd>${reply ? 'Awaiting reply' : 'Unread'}</dd>
+        </dl>
+        <div class="modal-body">${esc(snippet)}</div>
+        <div class="modal-actions">
+          ${gmailOn ? `<button class="btn btn-primary" data-act="mail-handled" data-thread="${thread.id || ''}">Mark Handled</button>` : ''}
+          <button class="btn btn-ghost" data-modal-close>Close</button>
+        </div>`;
+    },
+  };
+
+  /* ═════════ ACTIONS (write-backs) ═════════ */
+
+  const actions = {
+    async complete(el, ctx) {
+      const tool = `mcp__${ctx.AT}__update_records_for_table`;
+      return ctx.doWrite(ctx.cowork, tool, {
+        baseId: '__AT_BASE_ID__',
+        tableId: el.getAttribute('data-table'),
+        records: [{ id: el.getAttribute('data-id'), fields: { [el.getAttribute('data-field')]: el.getAttribute('data-value') } }],
+      });
+    },
+    async snooze(el, ctx) {
+      const tool = `mcp__${ctx.AT}__update_records_for_table`;
+      return ctx.doWrite(ctx.cowork, tool, {
+        baseId: '__AT_BASE_ID__',
+        tableId: el.getAttribute('data-table'),
+        records: [{ id: el.getAttribute('data-id'), fields: { [el.getAttribute('data-field')]: ctx.K.addDays(ctx.today, 1) } }],
+      });
+    },
+    async 'mail-handled'(el, ctx) {
+      const threadId = el.getAttribute('data-thread');
+      if (!threadId) return false;
+      // The shell passes GMAIL into the actions ctx; fall back to the view's own
+      // install-resolved GMAIL_UUID so the write-back works regardless.
+      const gmail = ctx.GMAIL || GMAIL_UUID;
+      if (!gmail || gmail === '__GMAIL_UUID_ABSENT__') return false;
+      const tool = `mcp__${gmail}__unlabel_thread`;
+      return ctx.doWrite(ctx.cowork, tool, { threadId, labelIds: ['UNREAD'] });
+    },
+  };
+
+  return {
+    title: 'The Litigation Brief',
+    mcpTools: [
+      'mcp____AT_SERVER_UUID____list_records_for_table',
+      'mcp____AT_SERVER_UUID____update_records_for_table',
+      'mcp____GCAL_SERVER_UUID____list_events',
+      'mcp____GMAIL_SERVER_UUID____search_threads',
+      'mcp____GMAIL_SERVER_UUID____unlabel_thread',
+    ],
+    queries: [
+      { id: 'deadlines', server: 'AT', baseId: '__AT_BASE_ID__', tool: 'list_records_for_table',
+        args: { tableId: '__AT_DL_TBL__', fieldIds: [DL.desc, DL.due, DL.type, DL.priority, DL.status, DL.matter], pageSize: 8000 } },
+      { id: 'tasks', server: 'AT', baseId: '__AT_BASE_ID__', tool: 'list_records_for_table',
+        args: { tableId: '__AT_TSK_TBL__', fieldIds: [TSK.desc, TSK.due, TSK.priority, TSK.status, TSK.matter, TSK.assigned], pageSize: 8000 } },
+      { id: 'calendar', server: 'GCAL', tool: 'list_events',
+        args: { timeMin: 'now-12h', timeMax: 'now+36h', orderBy: 'startTime', timeZone: '__BRIEF_TZ__', pageSize: 50 } },
+      { id: 'mail', server: 'GMAIL', tool: 'search_threads',
+        args: { query: 'is:unread -category:promotions -category:social -category:updates newer_than:7d', pageSize: 20 } },
+      { id: 'briefs', server: 'AT', baseId: '__AT_BASE_ID__', tool: 'list_records_for_table',
+        args: { tableId: '__AT_BRIEFS_TBL__', fieldIds: ['__F_BRIEF_DATE__', '__F_BRIEF_NOTE__', '__F_BRIEF_STATUS__', '__F_BRIEF_COMPOSEDAT__', '__F_BRIEF_EDITIONNO__', '__F_BRIEF_HEALTH__'], pageSize: 60 } },
+    ],
+    edition: { id: 'briefs', fields: { date: '__F_BRIEF_DATE__', note: '__F_BRIEF_NOTE__', status: '__F_BRIEF_STATUS__', composedAt: '__F_BRIEF_COMPOSEDAT__', editionNo: '__F_BRIEF_EDITIONNO__', health: '__F_BRIEF_HEALTH__' } },
+    shape,
+    renderMiddle,
+    actions,
+    modals,
+  };
+});
+
+</script>
+<script>
+(async () => {
+  const K = window.ArtifactKit, V = window.ArtifactView;
+  const TZ = '__BRIEF_TZ__';
+  const AT='__AT_SERVER_UUID__', GCAL='__GCAL_SERVER_UUID__', GMAIL='__GMAIL_SERVER_UUID__';
+  const today = K.nairobiDate(new Date(), TZ), tomorrow = K.addDays(today, 1);
+  const ctx = { today, tomorrow, tz: TZ, K };
+  let raw = {};
+  try { raw = await window.cowork.callMcpTool ? await K.runQueries(V.queries, { cowork: window.cowork, uuids: { AT, GCAL, GMAIL } }) : (window.__cwMock || {}); } catch (e) {}
+  // edition (optional)
+  let edition = { note: null, stale: false, health: null };
+  if (V.edition && raw[V.edition.id]) edition = K.selectEdition((raw[V.edition.id].records) || [], { today, F: V.edition.fields });
+  const shaped = V.shape ? V.shape(raw, ctx) : raw;
+  const dateStr = K.fmtDate(today, TZ).toUpperCase();
+  const banner = K.buildBanner({ stale: edition.stale, health: edition.health });
+  const leader = (V.edition && edition.note) ? `<div class="leader ${edition.stale?'leader-stale':''}"><div class="leader-label">${edition.stale?"Yesterday's Leader":'The Leader'}</div><div class="leader-note">${K.esc(edition.note)}</div></div>` : '';
+  document.getElementById('root').outerHTML = `<div class="wrap">${banner}
+    <div class="masthead"><div class="mast-eyebrows"><span>The Litigation Brief</span><span>${dateStr}</span></div>
+      <div class="mast-firm">${K.splitFirmAmpersand('__FIRM_NAME__')}</div>
+      <div class="mast-publication">${K.esc(V.title)}</div></div>
+    ${leader}
+    <div id="view-middle">${V.renderMiddle(shaped, ctx)}</div></div>`;
+  // store for modal lookups + action context
+  window.__cwCtx = { shaped, ctx, raw };
+  // delegated clicks: actions then modals
+  const overlay = document.getElementById('modal-root'), mc = document.getElementById('modal-content');
+  const open = h => { mc.innerHTML = h; overlay.classList.add('show'); }, close = () => overlay.classList.remove('show');
+  document.addEventListener('click', async (e) => {
+    if (e.target.matches('[data-modal-close]') || e.target === overlay) return close();
+    const sc = e.target.closest('[data-scroll]');
+    if (sc) { const t = document.getElementById(sc.getAttribute('data-scroll')); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); t.classList.add('pulse'); setTimeout(() => t.classList.remove('pulse'), 1200); } return; }
+    const act = e.target.closest('[data-act]');
+    if (act && V.actions) { const fn = V.actions[act.getAttribute('data-act')]; if (fn) { await fn(act, { ...ctx, cowork: window.cowork, AT, GCAL, GMAIL, doWrite: K.doWrite }); close(); location.reload(); } return; }
+    const row = e.target.closest('[data-modal]');
+    if (row && V.modals) { const b = V.modals[row.getAttribute('data-modal')]; if (b) open(b(row.getAttribute('data-id'), { ...ctx, shaped })); }
+  });
+})();
+</script></body></html>

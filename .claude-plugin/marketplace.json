@@ -1,0 +1,11 @@
+{
+  "name": "mak-partners-advocates-plugins",
+  "owner": { "name": "MAK & Partners Advocates LLP" },
+  "plugins": [
+    {
+      "name": "kenya-litigation",
+      "source": "./kenya-litigation",
+      "description": "Full litigation workflow automation for Kenyan practitioners — post-hearing processing, court document drafting, service, e-filing guidance, and daily briefings."
+    }
+  ]
+}

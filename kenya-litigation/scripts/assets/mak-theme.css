@@ -1,0 +1,70 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   MAK & Partners Advocates — dark house theme for the Litigation Brief.
+   MAK marketplace copy only. Injected after the shell + view styles by
+   apply-mak-theme.js. Component rules are scoped with .wrap so they beat the
+   runtime-injected DOMAIN_STYLES on specificity, not source order.
+   Palette drawn from the MAK Conveyancing Cycle Tracker: warm charcoal,
+   gold accent, cream ink. Neutrals are tinted toward the brand hue, never
+   pure black or white.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: dark;
+  --paper:       #16120d;   /* page — warm charcoal */
+  --paper-2:     #1e1810;   /* lifted panels / docket cards */
+  --paper-hover: #271f15;
+  --ink:         #ece4d4;   /* primary cream */
+  --ink-soft:    #cabfa9;   /* secondary */
+  --muted:       #918776;   /* caps micro-labels */
+  --muted-2:     #6f6656;
+  --rule:        #3a3024;   /* borders, visible on charcoal */
+  --rule-soft:   #2a2218;
+  --accent:      #f3c11c;   /* MAK gold */
+  --accent-soft: rgba(243,193,28,0.13);
+  --alert:       #e2615a;   /* overdue red, lifted for dark */
+  --ok:          #5cbd7f;
+  --info:        #7f95e6;
+  --plum:        #b98fe4;
+}
+
+/* Page surface (body rule in shell uses the vars, but set explicitly so the
+   charcoal reaches the full viewport behind the centered column). */
+html, body { background: var(--paper); }
+
+/* ═════════ MASTHEAD — swap the text firm name for the MAK logo ═════════ */
+.wrap .mast-firm {
+  font-size: 0 !important;
+  line-height: 0;
+  height: 72px;
+  margin: 18px 0 14px;
+  background-image: url("__MAK_LOGO_DATAURI__");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+.wrap .mast-firm .amp { display: none; }
+.wrap .mast-publication::before,
+.wrap .mast-publication::after { background: var(--rule); }
+
+/* ═════════ DEGRADED / STALE BANNER ═════════ */
+.wrap .degraded { background: #2a1a17; border-color: #5c322d; color: #e8837d; }
+
+/* ═════════ BADGES ═════════ */
+.wrap .badge-present { color: #e8837d; border-color: #55302c; background: #2a1a17; }
+.wrap .badge-reply   { color: var(--accent); border-color: #4b3b18; background: #241d0f; }
+.wrap .badge-video   { color: #c1a4ec; border-color: #3b3050; background: #211a2c; }
+
+/* ═════════ DOCKET / PRIORITY CHIPS ═════════ */
+.wrap .docket-card   { background: var(--paper-2); border-color: var(--rule); }
+.wrap .docket-card:hover { border-color: var(--muted-2); }
+.wrap .chip-high     { background: #391f1d; color: #ec847d; }
+.wrap .chip-medium   { background: #33280f; color: #e6bd5a; }
+.wrap .chip-low      { background: #17291d; color: #6fca8f; }
+.wrap .chip-type     { background: #1b2340; color: #93a3ea; }
+.wrap .chip-overdue  { background: #c8463f; color: #17120c; }
+.wrap .chip-hearing  { background: var(--info); color: #14110b; }
+
+/* ═════════ AVATARS ═════════ */
+/* Initials sit on generated mid-tone circles; keep light text but darken the
+   ring shadow so it reads on charcoal. */
+.wrap .mail-row:hover .mail-avatar { box-shadow: 0 4px 14px rgba(0,0,0,0.45); }
