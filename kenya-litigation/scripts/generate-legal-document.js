@@ -110,6 +110,22 @@ const LH_FOOTER_IMG = (() => {
   return null;
 })();
 
+// Aspect-correct image heights. A fixed height crushes the image when its real
+// proportions differ (the MAK footer is 1890x568, so at width 600 it must be
+// ~180 tall, not the old default of 40). PNG stores width at byte 16 and height
+// at byte 20 (big-endian), right after the IHDR marker.
+function pngDims(buf) {
+  if (!buf || buf.length < 24) return null;
+  try { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) }; } catch (e) { return null; }
+}
+function fitHeight(buf, width, fallback) {
+  const d = pngDims(buf);
+  return (d && d.w) ? Math.round(width * d.h / d.w) : fallback;
+}
+const LH_IMG_W          = 600;
+const LH_HEADER_FIT_H   = fitHeight(LH_HEADER_IMG, LH_IMG_W, LH_HEADER_H);
+const LH_FOOTER_FIT_H   = fitHeight(LH_FOOTER_IMG, LH_IMG_W, LH_FOOTER_H);
+
 // ─── Font helpers ─────────────────────────────────────────────────────────────
 // Category A — correspondence
 function lexend(text, opts = {}) {
@@ -231,7 +247,7 @@ function buildLetterhead() {
     return [
       new Paragraph({
         children: [
-          new ImageRun({ data: LH_HEADER_IMG, transformation: { width: 600, height: LH_HEADER_H }, type: 'png' })
+          new ImageRun({ data: LH_HEADER_IMG, transformation: { width: LH_IMG_W, height: LH_HEADER_FIT_H }, type: 'png' })
         ],
         spacing: { before: 0, after: 0 }
       }),
@@ -338,7 +354,7 @@ function buildLetterheadFooter() {
     return new Footer({
       children: [
         new Paragraph({
-          children: [new ImageRun({ data: LH_FOOTER_IMG, transformation: { width: 600, height: LH_FOOTER_H }, type: 'png' })],
+          children: [new ImageRun({ data: LH_FOOTER_IMG, transformation: { width: LH_IMG_W, height: LH_FOOTER_FIT_H }, type: 'png' })],
           spacing: { before: 0, after: 0 }
         })
       ]

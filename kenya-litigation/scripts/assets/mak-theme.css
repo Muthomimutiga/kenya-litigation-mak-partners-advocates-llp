@@ -3,28 +3,29 @@
    MAK marketplace copy only. Injected after the shell + view styles by
    apply-mak-theme.js. Component rules are scoped with .wrap so they beat the
    runtime-injected DOMAIN_STYLES on specificity, not source order.
-   Palette drawn from the MAK Conveyancing Cycle Tracker: warm charcoal,
-   gold accent, cream ink. Neutrals are tinted toward the brand hue, never
-   pure black or white.
+   Palette: MAK brand black (#000000) + MAK gold (#FFDD16), per firm-config
+   (brand_navy / brand_gold). The page is true black; panels lift a hair to
+   near-black for card separation; body ink is a warm ivory (pure white on
+   black is harsh). Gold is the accent, not wallpaper.
    ══════════════════════════════════════════════════════════════════════════ */
 
 :root {
   color-scheme: dark;
-  --paper:       #16120d;   /* page — warm charcoal */
-  --paper-2:     #1e1810;   /* lifted panels / docket cards */
-  --paper-hover: #271f15;
-  --ink:         #ece4d4;   /* primary cream */
-  --ink-soft:    #cabfa9;   /* secondary */
-  --muted:       #918776;   /* caps micro-labels */
-  --muted-2:     #6f6656;
-  --rule:        #3a3024;   /* borders, visible on charcoal */
-  --rule-soft:   #2a2218;
-  --accent:      #f3c11c;   /* MAK gold */
-  --accent-soft: rgba(243,193,28,0.13);
-  --alert:       #e2615a;   /* overdue red, lifted for dark */
-  --ok:          #5cbd7f;
-  --info:        #7f95e6;
-  --plum:        #b98fe4;
+  --paper:       #000000;   /* page — MAK black */
+  --paper-2:     #0e0e0e;   /* lifted panels / docket cards */
+  --paper-hover: #181818;
+  --ink:         #f5f1e6;   /* primary — warm ivory */
+  --ink-soft:    #cbc3b2;   /* secondary */
+  --muted:       #94897a;   /* caps micro-labels */
+  --muted-2:     #6f6658;
+  --rule:        #2a2a2a;   /* borders, visible on black */
+  --rule-soft:   #1b1b1b;
+  --accent:      #ffdd16;   /* MAK gold */
+  --accent-soft: rgba(255,221,22,0.14);
+  --alert:       #ff6a5c;   /* overdue red, lifted for black */
+  --ok:          #46c07a;
+  --info:        #7f9bef;
+  --plum:        #bd93e8;
 }
 
 /* Page surface (body rule in shell uses the vars, but set explicitly so the
@@ -47,22 +48,22 @@ html, body { background: var(--paper); }
 .wrap .mast-publication::after { background: var(--rule); }
 
 /* ═════════ DEGRADED / STALE BANNER ═════════ */
-.wrap .degraded { background: #2a1a17; border-color: #5c322d; color: #e8837d; }
+.wrap .degraded { background: #1c0f0e; border-color: #4d2621; color: #ff8a80; }
 
 /* ═════════ BADGES ═════════ */
-.wrap .badge-present { color: #e8837d; border-color: #55302c; background: #2a1a17; }
-.wrap .badge-reply   { color: var(--accent); border-color: #4b3b18; background: #241d0f; }
-.wrap .badge-video   { color: #c1a4ec; border-color: #3b3050; background: #211a2c; }
+.wrap .badge-present { color: #ff8a80; border-color: #4d2621; background: #1c0f0e; }
+.wrap .badge-reply   { color: var(--accent); border-color: #4a3c14; background: #171106; }
+.wrap .badge-video   { color: #c1a4ec; border-color: #362c4a; background: #16111f; }
 
 /* ═════════ DOCKET / PRIORITY CHIPS ═════════ */
 .wrap .docket-card   { background: var(--paper-2); border-color: var(--rule); }
 .wrap .docket-card:hover { border-color: var(--muted-2); }
-.wrap .chip-high     { background: #391f1d; color: #ec847d; }
-.wrap .chip-medium   { background: #33280f; color: #e6bd5a; }
-.wrap .chip-low      { background: #17291d; color: #6fca8f; }
-.wrap .chip-type     { background: #1b2340; color: #93a3ea; }
-.wrap .chip-overdue  { background: #c8463f; color: #17120c; }
-.wrap .chip-hearing  { background: var(--info); color: #14110b; }
+.wrap .chip-high     { background: #2a1210; color: #ff8a80; }
+.wrap .chip-medium   { background: #2a2109; color: #f0c24a; }
+.wrap .chip-low      { background: #0e2416; color: #6fca8f; }
+.wrap .chip-type     { background: #131b3a; color: #93a3ea; }
+.wrap .chip-overdue  { background: #d93a30; color: #ffffff; }
+.wrap .chip-hearing  { background: var(--info); color: #06101f; }
 
 /* ═════════ AVATARS ═════════ */
 /* Initials sit on generated mid-tone circles; keep light text but darken the

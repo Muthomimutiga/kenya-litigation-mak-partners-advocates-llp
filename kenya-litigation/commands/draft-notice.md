@@ -6,6 +6,12 @@ argument-hint: [document type] for [matter name or case number] — e.g. "hearin
 
 Draft a court document using the `document-drafter` skill.
 
+This workflow is also invoked by natural-language requests such as “draft a
+notice”, “draft a hearing notice”, “draft a mention notice”, “draft a judgment
+notice”, “draft a notice of motion”, or “draft a demand letter”. Associates do
+not need to type `/draft-notice`; route the request to this workflow whenever
+the requested document is a litigation notice.
+
 Parse $ARGUMENTS to extract:
 - Document type (e.g., "Notice of Motion", "Affidavit of Service", "Hearing Notice", "Mention Notice", "Judgment Notice")
 - Matter identifier (case name or case number)

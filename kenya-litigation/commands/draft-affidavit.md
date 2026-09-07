@@ -6,6 +6,11 @@ argument-hint: [purpose or matter name]
 
 Draft a standalone affidavit using the document generator.
 
+This workflow is also invoked by natural-language requests such as “draft an
+affidavit” or “prepare a statutory declaration”. Associates do not need to
+type `/draft-affidavit`; route the request here whenever it is a standalone
+affidavit rather than a supporting affidavit or affidavit of service.
+
 This command is for general affidavits only — sworn statements in support of applications, for administrative purposes, or statutory declarations. It is NOT for:
 - Supporting Affidavits (those are auto-generated as part of `/draft-notice notice of motion`)
 - Affidavits of Service (use `/draft-notice affidavit of service`)

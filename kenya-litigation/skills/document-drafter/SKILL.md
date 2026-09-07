@@ -8,7 +8,10 @@ description: >
   "draft an affidavit", "draft an affidavit of service", "draft a hearing
   notice", "prepare a replying affidavit", or any request to prepare a legal
   document for filing or service in a Kenyan court. Also trigger for
-  /draft-notice and /draft-affidavit commands.
+  /draft-notice and /draft-affidavit commands. Associates may use ordinary
+  language without a slash command, including “draft a notice”, “draft a
+  hearing notice”, “draft a mention notice”, “draft an affidavit”, “draft a
+  plaint”, “draft a defence”, or “draft a demand letter”.
 version: 0.1.0
 ---
 
